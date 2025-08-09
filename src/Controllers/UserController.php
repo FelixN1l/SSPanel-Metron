@@ -684,6 +684,15 @@ class UserController extends BaseController
             }
         }
 
+        // Support JSON response for API clients
+        if ($request->getParam('json') == 1) {
+            $res['ret'] = 1;
+            $res['shops'] = $shops;
+            $res['shop_activity'] = $shop_activity;
+            $res['shop_info'] = $shop_info;
+            return $response->getBody()->write(json_encode($res));
+        }
+
         return $this->view()
             ->assign('shops', $shops)
             ->assign('shop_info', $shop_info)
