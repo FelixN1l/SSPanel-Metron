@@ -56,6 +56,13 @@ use Exception;
  */
 class UserController extends BaseController
 {
+    public function notice($request, $response, $args)
+    {
+        $Ann = Ann::orderBy('date', 'desc')->first();
+        $res['ret'] = 1;
+        $res['data'] = $Ann;
+        return $response->withJson($res);
+    }
     public function index($request, $response, $args)
     {
         $ssr_sub_token = LinkController::GenerateSSRSubCode($this->user->id, 0);
@@ -495,7 +502,7 @@ class UserController extends BaseController
             ->display('user/edit.tpl');
     }
 
-    public function invite($request, $response, $args)
+public function invite($request, $response, $args)
     {
         $code = InviteCode::where('user_id', $this->user->id)->first();
         if ($code == null) {
@@ -509,11 +516,31 @@ class UserController extends BaseController
             $paybacks_sum = 0;
         }
         $paybacks->setPath('/user/invite');
-
+        
+        $format = $request->getQueryParams()['format'];
+        if($format == 'json'){
+            $res['ret'] = 1;
+            $res['code'] = $code;
+            $res['code_payback'] = Config::get('code_payback');
+            $res['invite_num'] = $this->user->invite_num;
+            $res['paybacks'] = $paybacks;
+            $res['paybacks_sum'] = $paybacks_sum;
+            return $response->withJson($res); 
+        }
+        
+        $invite_user = User::where('ref_by', $this->user->id)->orderBy('id', 'desc')->paginate(15, ['*'], 'page', $pageNum);
+        
+        $invite_user->setPath('/user/invite');
+        
+        $render = Tools::paginate_render($paybacks);
         return $this->view()
             ->assign('code', $code)
             ->assign('paybacks', $paybacks)
             ->assign('paybacks_sum', $paybacks_sum)
+            ->assign('render', $render)
+            ->assign('invite_user', $invite_user)
+            ->assign('class_left_days', floor((strtotime($this->user->class_expire)-time())/86400)+1)
+            ->assign('time', date("Y-m-d H:i:s",time()))
             ->display('user/invite.tpl');
     }
 
@@ -664,6 +691,7 @@ class UserController extends BaseController
     public function shop($request, $response, $args)
     {
         $shops = Shop::where('status', 1)->orderBy('name')->get();
+        $format = $request->getParam('format');
         $shop_activity = null;
         $shop_info = null;
         foreach ($shops as $shop){
@@ -688,6 +716,7 @@ class UserController extends BaseController
         if ($request->getParam('json') == 1) {
             $res['ret'] = 1;
             $res['shops'] = $shops;
+            $res['list'] = $shops;
             $res['shop_activity'] = $shop_activity;
             $res['shop_info'] = $shop_info;
             return $response->getBody()->write(json_encode($res));
@@ -945,18 +974,20 @@ class UserController extends BaseController
     public function bought($request, $response, $args)
     {
         $pageNum = $request->getQueryParams()['page'] ?? 1;
-        $shops = Bought::where('userid', $this->user->id)->orderBy('id', 'desc')->paginate(15, ['*'], 'page', $pageNum);
+        $pageCount = $request->getQueryParams()['size'] ?? 15;
+        $shops = Bought::where('userid', $this->user->id)->orderBy('id', 'desc')->paginate($pageCount, ['*'], 'page', $pageNum);
         $shops->setPath('/user/bought');
-        if ($request->getParam('json') == 1) {
+        
+        $format = $request->getParam('format');
+        if($format == 'json'){
+            foreach ($shops as $shop){
+                $shop['shop'] = Shop::where('id',  $shop->shopid)->first();
+            }
             $res['ret'] = 1;
-            foreach ($shops as $shop) {
-                $shop->datetime = $shop->datetime();
-                $shop->name = $shop->shop()->name;
-                $shop->content = $shop->shop()->content();
-            };
-            $res['shops'] = $shops;
-            return $response->getBody()->write(json_encode($res));
-        };
+            $res['data'] = $shops;
+            return $response->withJson($res); 
+        }
+
         return $this->view()->assign('shops', $shops)->display('user/bought.tpl');
     }
 

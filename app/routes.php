@@ -484,4 +484,8 @@ return function (SlimApp $app) {
         $this->get('/user/{id}',     App\Controllers\Api\V1\ApiController::class . ':userInfo')->add(new Api());
         $this->get('/sublink',       App\Controllers\Api\Client\ClientApiController::class . ':GetSubLink');
     });
+    $app->get('/authorization', App\Controllers\AuthController::class . ':auth');
+    $app->get('/getuserinfo', App\Controllers\XController::class . ':getUserInfo');
+    $app->get('/shop', App\Controllers\UserController::class . ':shop');
+    $app->get('/notice', App\Controllers\UserController::class . ':notice');
 };
