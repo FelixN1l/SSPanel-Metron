@@ -10,6 +10,10 @@
 $_MT['assets_true'] = true;                 // 目前不要动, 保持 true
 $_MT['assets_bb']   = '3.0.2';                // 版本
 $_MT['assets_url']  = $_MT['assets_true']?'https://cdn.jsdelivr.net/gh/mt-theme/metron-assets@'.$_MT['assets_bb'].'/metron' : '/theme/metron';
+// 备用资源地址（可选）：为资源增加多源回退能力，填写可访问的完整 CDN 基址，留空则跳过
+$_MT['assets_url2'] = '';
+$_MT['assets_url3'] = '';
+// 如需更多，按序自增：assets_url4、assets_url5 ...（模板会自动识别非空项）
 
 $_MT['style_shadow'] = 'rounded-lg shadow';    // 卡片圆角: rounded / rounded-lg / rounded-xl ; 卡片阴影: shadow / shadow-lg
 

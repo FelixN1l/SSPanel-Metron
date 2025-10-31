@@ -6,19 +6,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
 <meta http-equiv="Cache-Control" content="no-siteapp" />
-<link href="{$metron['assets_url']}/css/fonts.css?family=Poppins:300,400,500,600,700" rel="stylesheet" />
+{literal}
+<script>
+var ASSETS_BASES = [
+    "{$metron['assets_url']}",
+    "{$metron['assets_url2']}",
+    "{$metron['assets_url3']}",
+    "{$metron['assets_url4']}",
+    "{$metron['assets_url5']}",
+].filter(function(u){ return typeof u === 'string' && u.trim() !== ''; });
+function __cssFallback(el){
+    try{
+        var bases = window.ASSETS_BASES || [];
+        var idx = parseInt(el.getAttribute('data-base-idx')||'0',10) + 1;
+        var rel = el.getAttribute('data-relpath')||'';
+        if(idx < bases.length){
+            el.setAttribute('data-base-idx', String(idx));
+            el.href = bases[idx] + rel;
+        }
+    }catch(e){}
+}
+</script>
+{/literal}
+<link href="{$metron['assets_url']}/css/fonts.css?family=Poppins:300,400,500,600,700" rel="stylesheet" data-relpath="/css/fonts.css?family=Poppins:300,400,500,600,700" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
 {if $theme_style === 'dark'}
-    <link href="{$metron['assets_url']}/css/style/dark/plugins.dark.css" rel="stylesheet" type="text/css" />
-    <link href="{$metron['assets_url']}/css/style/dark/giatun.dark.css" rel="stylesheet" type="text/css" />
-    <link href="{$metron['assets_url']}/css/style/dark/style.dark.css" rel="stylesheet" type="text/css" />
+    <link href="{$metron['assets_url']}/css/style/dark/plugins.dark.css" rel="stylesheet" type="text/css" data-relpath="/css/style/dark/plugins.dark.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
+    <link href="{$metron['assets_url']}/css/style/dark/giatun.dark.css" rel="stylesheet" type="text/css" data-relpath="/css/style/dark/giatun.dark.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
+    <link href="{$metron['assets_url']}/css/style/dark/style.dark.css" rel="stylesheet" type="text/css" data-relpath="/css/style/dark/style.dark.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
 {else}
-    <link href="{$metron['assets_url']}/css/style/white/plugins.white.css" rel="stylesheet" type="text/css" />
-    <link href="{$metron['assets_url']}/css/style/white/giatun.white.css" rel="stylesheet" type="text/css" />
-    <link href="{$metron['assets_url']}/css/style/white/style.white.css" rel="stylesheet" type="text/css" />
+    <link href="{$metron['assets_url']}/css/style/white/plugins.white.css" rel="stylesheet" type="text/css" data-relpath="/css/style/white/plugins.white.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
+    <link href="{$metron['assets_url']}/css/style/white/giatun.white.css" rel="stylesheet" type="text/css" data-relpath="/css/style/white/giatun.white.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
+    <link href="{$metron['assets_url']}/css/style/white/style.white.css" rel="stylesheet" type="text/css" data-relpath="/css/style/white/style.white.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
 {/if}
-<link href="/favicon.ico" rel="shortcut icon" />
+<link href="/assets/css/star.css" rel="stylesheet" type="text/css" />
+<link href="/assets/css/overrides.css" rel="stylesheet" type="text/css" />
+<script src="/assets/js/stars-canvas.js"></script>
+<link href="/logo16.ico" rel="shortcut icon" />
 </head>
-<body id="kt_body" {if $theme_style !== 'dark'}style="background-image: url({$metron['user_background_top']})"{/if} class="quick-panel-right demo-panel-right offcanvas-right header-fixed subheader-enabled page-loading">
+<body id="kt_body" {if $theme_style !== 'dark'}style="background: linear-gradient(135deg,#113885,#3f3f7f 47%,#3f3f7f 53%,#113885);  background-size: 100% 5px, 100% 100%;"{/if} class="quick-panel-right demo-panel-right offcanvas-right header-fixed subheader-enabled page-loading">
+<div id='stars'></div>
+<div id='stars2'></div>
+<div id='stars3'></div>
 <div id="kt_header_mobile" class="header-mobile">
     <!--开始::手机端Logo
     <a href="/user">

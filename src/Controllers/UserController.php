@@ -512,20 +512,35 @@ public function invite($request, $response, $args)
 
         $pageNum = $request->getQueryParams()['page'] ?? 1;
         $paybacks = Payback::where('ref_by', $this->user->id)->orderBy('id', 'desc')->paginate(15, ['*'], 'page', $pageNum);
+
         if (!$paybacks_sum = Payback::where('ref_by', $this->user->id)->sum('ref_get')) {
             $paybacks_sum = 0;
         }
         $paybacks->setPath('/user/invite');
-        
+
         $format = $request->getQueryParams()['format'];
         if($format == 'json'){
+            // Transform paybacks data to include user information
+            $paybacksArray = $paybacks->toArray();
+            foreach ($paybacksArray['data'] as $key => $payback) {
+                $paybackModel = Payback::find($payback['id']);
+                $user = $paybackModel->user();
+                if ($user) {
+                    $paybacksArray['data'][$key]['user'] = [
+                        'id' => $user->id,
+                        'user_name' => $user->user_name,
+                        'email' => $user->email
+                    ];
+                }
+            }
+
             $res['ret'] = 1;
             $res['code'] = $code;
             $res['code_payback'] = Config::get('code_payback');
             $res['invite_num'] = $this->user->invite_num;
-            $res['paybacks'] = $paybacks;
+            $res['paybacks'] = $paybacksArray;
             $res['paybacks_sum'] = $paybacks_sum;
-            return $response->withJson($res); 
+            return $response->withJson($res);
         }
         
         $invite_user = User::where('ref_by', $this->user->id)->orderBy('id', 'desc')->paginate(15, ['*'], 'page', $pageNum);

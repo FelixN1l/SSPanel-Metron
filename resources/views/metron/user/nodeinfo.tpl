@@ -5,10 +5,31 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <!-- 字体 -->
-        <link href="{if $metron['assets_true']===true}{$metron['assets_url']}{else}/theme{/if}/metron/css/fonts.css?family=Poppins:300,400,500,600,700" rel="stylesheet" >
+        <script>
+            var ASSETS_BASES = ["{$metron['assets_url']}"]
+            {if isset($metron['assets_url2']) && $metron['assets_url2'] ne ''}
+                .concat(["{$metron['assets_url2']}"])
+            {/if}
+            {if isset($metron['assets_url3']) && $metron['assets_url3'] ne ''}
+                .concat(["{$metron['assets_url3']}"])
+            {/if}
+            ;
+            function __cssFallback(el){
+                try{
+                    var bases = window.ASSETS_BASES || [];
+                    var idx = parseInt(el.getAttribute('data-base-idx')||'0',10) + 1;
+                    var rel = el.getAttribute('data-relpath')||'';
+                    if(idx < bases.length){
+                        el.setAttribute('data-base-idx', String(idx));
+                        el.href = bases[idx] + rel;
+                    }
+                }catch(e){}
+            }
+        </script>
+        <link href="{$metron['assets_url']}/css/fonts.css?family=Poppins:300,400,500,600,700" rel="stylesheet" data-relpath="/css/fonts.css?family=Poppins:300,400,500,600,700" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" >
         <!-- 全局样式 -->
-        <link href="{if $metron['assets_true']===true}{$metron['assets_url']}{else}/theme{/if}/metron/css/plugins.css" rel="stylesheet" type="text/css" />
-        <link href="{if $metron['assets_true']===true}{$metron['assets_url']}{else}/theme{/if}/metron/css/style.css" rel="stylesheet" type="text/css" />
+        <link href="{$metron['assets_url']}/css/plugins.css" rel="stylesheet" type="text/css" data-relpath="/css/plugins.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
+        <link href="{$metron['assets_url']}/css/style.css" rel="stylesheet" type="text/css" data-relpath="/css/style.css" data-base-idx="0" onerror="window.__cssFallback && __cssFallback(this)" />
         <!-- ico -->
         <link rel="shortcut icon" href="/favicon.ico" />
         <style>
@@ -124,9 +145,30 @@
     </div>
     <!-- 节点配置选项内容 结束 -->
     <!-- 引入script 开始 -->
-	<script src="{if $metron['assets_true']===true}{$metron['assets_url']}{else}/theme{/if}/metron/js/plugins.js" type="text/javascript"></script>
-	<!-- <script src="{if $metron['assets_true']===true}{$metron['assets_url']}{else}/theme{/if}/metron/js/scripts.js" type="text/javascript"></script> -->
-    <script src="{if $metron['assets_true']===true}{$metron['assets_url']}{else}/theme{/if}/metron/plugins/jQuery-qrcode/jquery.qrcode.min.js"></script>
+    <script>
+        function __jsFallback(el){
+            try{
+                var bases = window.ASSETS_BASES || [];
+                var idx = parseInt(el.getAttribute('data-base-idx')||'0',10) + 1;
+                var rel = el.getAttribute('data-relpath')||'';
+                if(idx < bases.length){
+                    el.setAttribute('data-base-idx', String(idx));
+                    el.src = bases[idx] + rel;
+                }
+            }catch(e){}
+        }
+        function __injectScript(rel){
+            var s = document.createElement('script');
+            s.src = ASSETS_BASES[0] + rel;
+            s.setAttribute('data-relpath', rel);
+            s.setAttribute('data-base-idx','0');
+            s.onerror = function(){ __jsFallback(s); };
+            document.currentScript.parentNode.insertBefore(s, document.currentScript);
+        }
+    </script>
+	<script>__injectScript('/js/plugins.js');</script>
+	<!-- <script>__injectScript('/js/scripts.js');</script> -->
+    <script>__injectScript('/plugins/jQuery-qrcode/jquery.qrcode.min.js');</script>
     <script>
     var KTAppOptions = {
         "colors": {

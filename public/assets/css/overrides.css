@@ -1,0 +1,45 @@
+:root {
+	--primary: #366cf3;
+	--bs-primary: #366cf3;
+	--kt-primary: #366cf3;
+	--primary-active: #2b58c6;
+	--primary-light: #e9f1ff;
+}
+
+.text-primary { color: #366cf3 !important; }
+a { color: #366cf3; }
+a:hover { color: #2b58c6; }
+.bg-primary { background-color: #366cf3 !important; }
+.btn-primary {
+	background-color: #366cf3 !important;
+	border-color: #366cf3 !important;
+}
+.btn-outline-primary {
+	color: #366cf3 !important;
+	border-color: #366cf3 !important;
+}
+.btn-outline-primary:hover {
+	background-color: #366cf3 !important;
+	color: #ffffff !important;
+}
+
+/* Light primary variants used across Metron/Metronic */
+.btn-light-primary { background-color: #e9f1ff !important; color: #366cf3 !important; }
+.bg-light-primary { background-color: #e9f1ff !important; }
+.label-primary, .badge-primary { background-color: #366cf3 !important; color: #fff !important; }
+.svg-icon-primary svg path,
+.svg-icon-primary svg rect,
+.svg-icon-primary svg circle,
+.svg-icon-primary svg polygon { fill: #366cf3 !important; }
+.svg-icon-primary { color: #366cf3 !important; }
+.bg-diagonal-light-primary { background: linear-gradient(135deg, rgba(54,108,243,0.08) 0%, rgba(54,108,243,0.02) 100%) !important; }
+.bg-radial-gradient-primary { background: radial-gradient(95% 85% at 5% 10%, rgba(54,108,243,0.18) 0%, rgba(54,108,243,0.04) 60%, rgba(54,108,243,0) 100%) !important; }
+
+.dropdown-menu { position: absolute; z-index: 3001 !important; }
+.menu-sub, .menu-dropdown { position: absolute; z-index: 3001 !important; }
+.header-menu .menu-sub { position: absolute; z-index: 3001 !important; }
+#kt_header, .header, .app-header, #kt_header_mobile { position: relative; z-index: 3002 !important; }
+.app-header .menu, .header .menu { position: relative; z-index: 3003 !important; }
+
+#star-canvas { z-index: 0 !important; }
+

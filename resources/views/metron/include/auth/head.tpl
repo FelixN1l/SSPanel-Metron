@@ -10,19 +10,20 @@
         <link href="{$metron['assets_url']}/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
         <link href="{$metron['assets_url']}/css/style.bundle.css" rel="stylesheet" type="text/css" />
         <link href="{$metron['assets_url']}/css/pages/auth/style-1.css" rel="stylesheet" type="text/css" />
+    	<link href="/assets/css/star.css" rel="stylesheet" type="text/css" />
+        <script src="/assets/js/stars-canvas.js"></script>
         <link rel="shortcut icon" href="/favicon.ico" />
     </head>
-
     <body id="kt_body" class="quick-panel-right demo-panel-right offcanvas-right header-fixed subheader-enabled page-loading">
-
+	<div id='stars'></div>
+	<div id='stars2'></div>
+	<div id='stars3'></div>
         <div class="d-flex flex-column flex-root">
-
             <div class="login login-1 login-signin-on d-flex flex-row-fluid" id="kt_login">
-                <div class="d-flex flex-center bgi-size-cover bgi-no-repeat flex-row-fluid" style="background-image: url('{$metron['index_background_image']}');">
+                <div class="d-flex flex-center flex-row-fluid" style="background-color:#090a0f">
                     <div class="login-form text-center text-white p-7 position-relative overflow-hidden">
-
                         <div class="d-flex flex-center mb-15">
                             <a href="/">
-                                <img src="{$metron['index_background_logo']}" class="max-h-100px bg-white shadow-light rounded-circle shadow" alt="" />
+                                <img src="https://1/api/public/dl/q98uUr0D?inline=true" class="max-h-100px bg-white shadow-light rounded-circle shadow" alt="" />
                             </a>
                         </div>
