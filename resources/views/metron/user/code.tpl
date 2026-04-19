@@ -290,26 +290,6 @@
                                         </a>
                                     </li>
                                 {/if}
-                                {if $metron['pay_qqpay'] != 'none' && $metron['pay_qqpay'] != ''}
-                                <li class="nav-qqpay nav-item d-flex col flex-grow-1 flex-shrink-0 mr-3 mb-3 mb-lg-0 cursor_onclick">
-                                    <a class="nav-link border py-10 d-flex flex-grow-1 rounded flex-column align-items-center" data-toggle="pill" data-name="pay_qqpay">
-                                        <span class="nav-icon py-2 w-auto">
-                                            <i class="fab fa-qq icon-2x"></i>
-                                        </span>
-                                        <span class="nav-text font-size-lg py-2 font-weight-bold text-center">QQ钱包</span>
-                                    </a>
-                                </li>
-                                {/if}
-                                {if $metron['pay_crypto'] != 'none' && $metron['pay_crypto'] != ''}
-                                <li class="nav-crypto nav-item d-flex col flex-grow-1 flex-shrink-0 mr-3 mb-3 mb-lg-0 cursor_onclick">
-                                    <a class="nav-link border py-10 d-flex flex-grow-1 rounded flex-column align-items-center" data-toggle="pill" data-name="pay_crypto">
-                                        <span class="nav-icon py-2 w-auto">
-                                            <i class="fab fa-bitcoin icon-2x"></i>
-                                        </span>
-                                        <span class="nav-text font-size-lg py-2 font-weight-bold text-center">数字货币</span>
-                                    </a>
-                                </li>
-                                {/if}
                             {/if}
                             </ul>
                         </div>
@@ -353,16 +333,6 @@
                                             <i class="fab fa-weixin icon-2x"></i>
                                         </span>
                                         <span class="nav-text font-size-lg py-2 font-weight-bold text-center">微信支付</span>
-                                    </a>
-                                </li>
-                                {/if}
-                                {if $metron['pay_qqpay'] != 'none' && $metron['pay_qqpay'] != ''}
-                                <li class="nav-qqpay nav-item d-flex col flex-grow-1 flex-shrink-0 mr-3 mb-3 mb-lg-0 cursor_onclick">
-                                    <a class="nav-link border py-10 d-flex flex-grow-1 rounded flex-column align-items-center" data-toggle="pill" data-name="pay_qqpay">
-                                        <span class="nav-icon py-2 w-auto">
-                                            <i class="fab fa-qq icon-2x"></i>
-                                        </span>
-                                        <span class="nav-text font-size-lg py-2 font-weight-bold text-center">QQ钱包</span>
                                     </a>
                                 </li>
                                 {/if}
